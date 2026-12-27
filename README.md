@@ -1,6 +1,6 @@
 # Polynomial and Exponential-Polynomial Normal Forms for Transitive Complex Lie Algebras of Vector Fields
 
-**Alexander J. D. Russell** · [ORCID 0009-0005-1759-4460](https://orcid.org/0009-0005-1759-4460) · Version 1.0.0
+**Alexander J. D. Russell** · [ORCID 0009-0005-1759-4460](https://orcid.org/0009-0005-1759-4460) · Version 1.0.0 · Zenodo DOI: [10.5281/zenodo.25678330](https://doi.org/10.5281/zenodo.25678330)
 
 [Read the paper (PDF)](paper/lie_engel.pdf) · [LaTeX source](paper/lie_engel.tex) · [Symbolic G2 chart checks](code/) · [Citation metadata](ZENODO_METADATA.json)
 
