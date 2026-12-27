@@ -1,0 +1,36 @@
+{
+  "metadata": {
+    "title": "Polynomial and exponential-polynomial normal forms for transitive complex Lie algebras of vector fields",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-27",
+    "creators": [
+      {
+        "name": "Russell, Alexander J. D.",
+        "orcid": "0009-0005-1759-4460"
+      }
+    ],
+    "description": "We prove both 1893 conjectures of Sophus Lie and Friedrich Engel (Theorie der Transformationsgruppen III, pp. 177 and 313; Question 12 of Forgotten Open Questions): every finite-dimensional complex transitive Lie algebra of holomorphic vector-field germs admits local coordinates with coefficients polynomial in the coordinates and finitely many single-coordinate exponentials, and every pair with reductive ambient algebra (including every primitive Lie algebra, spherical or non-spherical) admits purely polynomial coordinates. We also exhibit an explicit 11-variable polynomial chart for (g2, principal sl2) with constant determinant 112.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "Sophus Lie",
+      "Friedrich Engel",
+      "Lie-Engel conjecture",
+      "transitive Lie algebras of vector fields",
+      "primitive Lie algebras",
+      "polynomial vector fields",
+      "G2"
+    ],
+    "language": "eng",
+    "version": "1.0.0",
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/AlexxRussell/lie-engel-1893-transitive-vector-fields/releases/tag/v1.0.0",
+        "relation": "isSupplementedBy",
+        "scheme": "url"
+      }
+    ],
+    "notes": "Archived snapshot of release v1.0.0 from https://github.com/AlexxRussell/lie-engel-1893-transitive-vector-fields."
+  }
+}

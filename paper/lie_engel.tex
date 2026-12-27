@@ -1,0 +1,332 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,left=26mm,right=26mm,top=28mm,bottom=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\definecolor{ink}{HTML}{173858}
+\definecolor{sea}{HTML}{086562}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
+  pdftitle={Polynomial and exponential-polynomial normal forms for transitive complex Lie algebras of vector fields},
+  pdfauthor={Alexander J. D. Russell}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\Lie}{Lie}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\fg}{\mathfrak{g}}
+\newcommand{\fh}{\mathfrak{h}}
+\newcommand{\fs}{\mathfrak{s}}
+\newcommand{\fr}{\mathfrak{r}}
+\newcommand{\fn}{\mathfrak{n}}
+\newcommand{\fk}{\mathfrak{k}}
+\newcommand{\fp}{\mathfrak{p}}
+\newcommand{\fl}{\mathfrak{l}}
+\newcommand{\fm}{\mathfrak{m}}
+\newcommand{\fu}{\mathfrak{u}}
+\newcommand{\fa}{\mathfrak{a}}
+\newcommand{\fb}{\mathfrak{b}}
+\newcommand{\fd}{\mathfrak{d}}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+
+\title[Lie--Engel conjectures on transitive vector fields]{Polynomial and exponential-polynomial normal forms\\ for transitive complex Lie algebras of vector fields}
+\author[Alexander J. D. Russell]{Alexander J. D. Russell}
+\thanks{ORCID \href{https://orcid.org/0009-0005-1759-4460}{0009-0005-1759-4460}}
+\date{27 December 2026}
+\subjclass[2020]{17B66, 22E10, 58A30, 14M17}
+\keywords{Lie--Engel conjecture, transitive Lie algebras of vector fields, primitive Lie algebras, polynomial vector fields, G2}
+
+\begin{document}
+\begin{abstract}
+In volume~III of \emph{Theorie der Transformationsgruppen} (1893, pp.~177 and~313), Sophus Lie and Friedrich Engel conjectured that in every dimension $n$, every finite-dimensional transitive complex Lie algebra of holomorphic vector fields admits local coordinates in which all coefficients are polynomials in the coordinates and finitely many exponentials of linear forms, and that every primitive Lie algebra admits purely polynomial coordinates. We prove both conjectures in complete generality. In fact, every finite-dimensional complex Lie algebra pair $(\fg,\fh)$ admits a local exponential-polynomial realization (with exponentials of single coordinates), and every pair with reductive ambient algebra $\fg$ (whether or not $\fh$ is algebraic or spherical) admits a purely polynomial realization. For the first non-spherical exceptional primitive pair $(\fg_2,\text{principal }\mathfrak{sl}_2)$ in dimension $11$, we also give an explicit polynomial chart directly via a conjugate Bruhat section with constant determinant $112$.
+\end{abstract}
+\maketitle
+
+\section{Introduction, prior work, and main theorem}\label{sec:intro}
+
+Let $\mathcal{L}$ be a finite-dimensional complex Lie algebra of holomorphic vector-field germs near a point $o\in\C^n$, assumed \emph{transitive} (its evaluations at $o$ span $T_o\C^n\cong\C^n$). Writing $\fh\subset\fg=\mathcal{L}$ for the isotropy subalgebra of fields vanishing at $o$, effectiveness ensures that $\fh$ contains no nonzero ideal of $\fg$, and conversely the pair $(\fg,\fh)$ determines $\mathcal{L}$ up to local biholomorphic change of coordinates (Guillemin--Sternberg \cite{GS}, Draisma \cite{Draisma02}; proved directly in Section~\ref{sec:local}). The algebra $\mathcal{L}$ is \emph{primitive} if it preserves no holomorphic foliation near $o$ with leaves of dimension strictly between $0$ and $n$, which for $n\ge 1$ is equivalent to $\fh$ being a maximal subalgebra of $\fg$.
+
+In 1893, after classifying all transitive algebras in dimension $n\le 3$, Lie and Engel \cite[pp.~177, 313]{LE} conjectured two general normal forms (restated as Question~12 of \emph{Forgotten Open Questions} \cite{FOQ1}):
+\begin{enumerate}
+\item[(Q1)] Every transitive finite-dimensional complex Lie algebra $\mathcal{L}$ near $o\in\C^n$ admits local coordinates $x_1,\ldots,x_n$ in which every field $\sum f_i\partial/\partial x_i\in\mathcal{L}$ has coefficients $f_i$ polynomial in $x_1,\ldots,x_n$ and finitely many exponentials $e^{\lambda(x)}$ of linear forms $\lambda$.
+\item[(Q2)] Every primitive $\mathcal{L}$ admits local coordinates with purely polynomial coefficients $f_i\in\C[x_1,\ldots,x_n]$.
+\item[(Q3)] In particular, the 11-dimensional primitive action of the simple exceptional algebra $\fg_2$ modulo its maximal irreducible principal $\mathfrak{sl}_2$ subalgebra admits polynomial coordinates.
+\end{enumerate}
+
+\subsection*{Published coverage}
+Primitive pairs $(\fg,\fh)$ were classified by Morozov \cite{Morozov}, Karpelevich \cite{Karpelevich}, and Dynkin \cite{Dynkin}: either $\fg=\fh\ltimes V$ with $V$ irreducible, or $\fg=\fk\oplus\fk$ with diagonal $\fh$, or $\fg$ is simple and $\fh$ is parabolic or reductive. Draisma \cite{Draisma02,Draisma11} proved (Q1) whenever a chain $\fh=\fg_0\subset\fg_1\subset\cdots\subset\fg_n=\fg$ of subalgebras increases in dimension one at a time (covering solvable $\fg$ and $n\le 3$), and proved (Q2) for $\fh\ltimes V$, parabolic $\fh$, $\fk\oplus\fk$, and more generally all \emph{spherical} pairs (where a Borel subgroup has an open orbit on $G/H$). Grabowska and Grabowski \cite{GG} constructed explicit exponential-polynomial coordinates for solvable $\mathcal{L}$, while Gorbatsevich \cite{Gorb} showed that every finite-dimensional Lie algebra admits \emph{some} transitive polynomial realization without prescribing the isotropy $\fh$. As noted in \cite{Draisma11,CLPT,FOQ1}, both (Q1) for non-solvable $\fg$ in dimension $n\ge 4$ and (Q2) for non-spherical reductive primitive pairs (starting at $(\mathfrak{sp}_4,\mathfrak{sl}_2)$ in $n=7$ and $(\fg_2,\mathfrak{sl}_2)$ in $n=11$) remained open.
+
+\begin{theorem}\label{thm:main}
+All three questions (Q1), (Q2), and (Q3) have affirmative answers for every prescribed pair $(\fg,\fh)$:
+\begin{enumerate}
+\item Every finite-dimensional complex Lie pair $(\fg,\fh)$ admits a local holomorphic chart in which all vector-field coefficients lie in the polynomial ring generated by the coordinates and finitely many single-coordinate exponentials $e^{\lambda_j w_j}$.
+\item Every pair $(\fg,\fh)$ with reductive ambient algebra $\fg$ (and arbitrary subalgebra $\fh$, algebraic or not, spherical or not) admits a local chart with purely polynomial coefficients.
+\item Every primitive finite-dimensional complex Lie algebra of holomorphic vector-field germs admits a purely polynomial chart; in particular, $(\fg_2,\text{principal }\mathfrak{sl}_2)$ admits the explicit 11-variable polynomial chart of Section~\ref{sec:g2}.
+\end{enumerate}
+\end{theorem}
+
+The main new mechanism is threefold: first, a self-contained projective-orbit reduction (Section~\ref{sec:slice}) producing a parabolic $P=U\rtimes L$ and an $\fm$-centralized transverse subspace $W\subset\fu^-$ on any semisimple homogeneous space $S/K$; second, a single torus-variable blow-up $t_1=x_1 D(Z)^2$ (Section~\ref{sec:poly}) turning all base velocities, stabilizer remainders, and logarithmic denominator derivatives polynomial; and third, after taking the Zariski closure of the projected isotropy in the Levi factor (Section~\ref{sec:arbitrary}), absorbing all rational poles of the radical action into a basis of the nilpotent ideal $\fn=[\fg,\fr]$ scaled by powers of the denominator along its lower central series (Section~\ref{sec:poles}).
+
+\section{Local coset actions and analytic equivalence}\label{sec:local}
+
+Let $G$ be a connected complex Lie group integrating $\fg$, and form local right cosets $gH$ for the local analytic subgroup $H$ of $\fh$. Any holomorphic map $s(x)$ defined near $o$ with $s(o)=1$ whose differential at $o$ projects isomorphically onto $\fg/\fh$ gives local coordinates via $(x,B)\mapsto s(x)\exp B$ ($B\in\fh$). The velocity $\dot{x}$ of left multiplication by $\exp(tX)$ is uniquely determined by
+\begin{equation}\label{eq:vel}
+ X = ds(\dot{x})s^{-1} + \Ad_s B, \qquad B\in\fh,
+\end{equation}
+equivalently $\Ad_{s^{-1}}X - s^{-1}ds(\dot{x})\in\fh$. The derivation representing $X$ is $-\dot{x}$ (since right-invariant fields satisfy the opposite bracket). For a product section $s=s_1 s_2$, the remainder $\Ad_{s_1^{-1}}X-s_1^{-1}ds_1(\dot{x}_1)$ of the first factor is the input to the second.
+
+To verify analytic equivalence to any given transitive realization $X\mapsto V_X$ at $o$ with stabilizer $\fh$, consider on $G\times U$ the involutive distribution spanned by $(X^R,-V_X)$, where $X^R(g)=dR_g X$. By holomorphic Frobenius, the leaf through $(1,o)$ is locally the graph of a holomorphic map $F$ with $dF(X^R)=-V_X\circ F$. Flow uniqueness gives $F(\exp B)=o$ for small $B\in\fh$, and right-translation invariance of the distribution gives $F(g\exp B)=F(g)$ locally, without requiring $H$ to be closed. Since $dF_1$ is surjective with kernel $\fh$, $F\circ s$ is a local biholomorphism carrying $-\dot{x}$ to $V_X$.
+
+An ideal contained in $\fh$ acts trivially on every nearby coset by \eqref{eq:vel} and therefore vanishes for effective germs. If $\mathcal{L}$ is primitive in dimension $n\ge 1$, then $\fh$ must be a maximal proper subalgebra (any strictly intermediate subalgebra $\fh\subsetneq\fk\subsetneq\fg$ yields an invariant foliation of intermediate leaf dimension via the local projection onto cosets of $\fk$).
+
+Finally, define $\Phi(D)=\sum_{j\ge 0}(-1)^j D^j/(j+1)!$. The left logarithmic derivative of $\exp V$ is $\Phi(\ad V)dV$ (the right derivative replaces $\ad V$ by $-\ad V$). On a nilpotent algebra, $\Phi(\ad V)$ and its inverse are finite polynomials; in particular, if $D^5=0$,
+\[
+ \Phi(D)^{-1} = 1 + \frac{1}{2}D + \frac{1}{12}D^2 - \frac{1}{720}D^4.
+\]
+
+\section{Explicit polynomial chart for $(\fg_2,\text{principal }\mathfrak{sl}_2)$}\label{sec:g2}
+
+Order the short and long simple roots of $\fg_2$ as $\alpha,\beta$, with Chevalley generators $e_i,f_i,h_i$ ($i=1,2$) satisfying $[e_i,f_j]=\delta_{ij}h_i$ and $[h_i,e_j]=A_{ij}e_j$ for $A=\left(\begin{smallmatrix}2&-3\\-1&2\end{smallmatrix}\right)$. For $b\in\{e,f\}$ set
+\[
+ b_3=[b_1,b_2], \quad b_4=[b_1,b_3], \quad b_5=[b_1,b_4], \quad b_6=[b_2,b_5],
+\]
+corresponding to positive roots $(1,0),(0,1),(1,1),(2,1),(3,1),(3,2)$. Take the principal triple
+\[
+ E = e_1 + e_2, \qquad F = 6f_1 + 10f_2, \qquad H_0 = 6h_1 + 10h_2,
+\]
+which satisfies $\alpha(H_0)=\beta(H_0)=2$ and $[E,F]=H_0$. The short fundamental weight $2\alpha+\beta$ (highest weight of $\C^7$) has $H_0$-weight $6$, so the triple acts irreducibly on $\C^7$. Conversely, conjugating the semisimple element of any irreducible $\mathfrak{sl}_2$ into the dominant Cartan chamber forces its simple root values $(a,b)$ to satisfy $(2a+b,a+b,a)=(6,4,2)$, hence $a=b=2$; torus conjugation then normalizes the simple raising coefficients to $1$, fixing $(E,F,H_0)$. In the adjoint representation, $e_6$ has $H_0$-weight $10$, yielding $\fg_2\cong V_2\oplus V_{10}$ and confirming maximality.
+
+Set $c=\exp f_3$, $U=\sum_{i=1}^6 u_i e_i$, $Z=\sum_{i=4}^6 z_i f_i$, and let $t$ be the torus element near $1$ parameterized by $p=\alpha(t)$ and $q=\beta(t)$ near $1$. Consider the 11-variable section
+\begin{equation}\label{eq:g2sec}
+ s = c^{-1}\exp(U)\, t\, \exp(Z)\, c, \qquad (u,z,p,q)_o = (0,0,1,1).
+\end{equation}
+Notice that $f_4,f_5,f_6$ commute because the highest root height in $\fg_2$ is $5$. Computing the components of $\Ad_{\exp(Z)c}(E,F,H_0)$ on the rows $f_1,f_2,f_3$:
+\begin{itemize}
+\item $[f_3,E]=f_1-3f_2$, $[f_3,H_0]=4f_3$, and $[f_4,E]=[f_1,[f_3,E]]-[f_3,[f_1,E]]=-4f_3$;
+\item $\Ad_c F$ lies in heights $1$ and $\ge 3$ (specifically $6f_1+10f_2$ in heights $1,2$), $\Ad_c H_0=H_0+4f_3$, and every commutator involving $Z$ has height at least $3$ except $[z_4 f_4, E]=-4z_4 f_3$, while every second-order $Z$-term has height at least $5$.
+\end{itemize}
+Hence the $(f_1,f_2,f_3)$-block of $\Ad_{\exp(Z)c}(E,F,H_0)$ is
+\begin{equation}\label{eq:g2M}
+ \mathcal{M} = \begin{pmatrix} 1 & 6 & 0 \\ -3 & 10 & 0 \\ -4z_4 & 0 & 4 \end{pmatrix}, \qquad \det \mathcal{M} = 112.
+\end{equation}
+Invertibility of $\mathcal{M}$ at $o$ shows \eqref{eq:g2sec} is transverse to $\fh=\langle E,F,H_0\rangle$. For any $X\in\fg_2$, decompose $Y=e^{-\ad U}\Ad_c X$ into Cartan part $Y_0$ and root components $Y_i^+,Y_i^-$, and set $m_i=p^{a_i}q^{b_i}$ for root $(a_i,b_i)$. Put
+\[
+ L_i = m_i Y_i^-, \qquad B = (E,F,H_0)\,\mathcal{M}^{-1}(L_1,L_2,L_3)^T, \qquad J = \Ad_{\exp(Z)c} B.
+\]
+Conjugating \eqref{eq:vel} by $\exp(-U)c$ yields $Y=\Phi(\ad U)\dot{U}+\dot{t}t^{-1}+\Ad_t(\dot{Z}+J)$, whose unique solution is
+\begin{align*}
+ \dot{z}_i &= L_i - J_i^- \quad (4\le i\le 6), \\
+ \dot{p} &= p\,\alpha(Y_0-J_0), \qquad \dot{q} = q\,\beta(Y_0-J_0), \\
+ \dot{U} &= \Phi(\ad U)^{-1}\sum_{i=1}^6 (Y_i^+ - m_i J_i^+) e_i.
+\end{align*}
+Since $\det\mathcal{M}=112$ is constant, $(\ad U)^5=0$, and every $m_i$ has nonnegative exponents, every coefficient is polynomial in $(u,z,p,q)$. Shifting $p,q$ by $1$ centers the chart at the origin, proving (Q3) directly.
+
+\section{Transverse parabolic slice for semisimple groups}\label{sec:slice}
+
+Let $S$ be a connected complex semisimple algebraic group (taken simply connected) and $K\subset S$ a closed algebraic subgroup.
+
+\begin{proposition}\label{prop:slice}
+There exist $c\in S$, a parabolic subgroup $P=U\rtimes L$ of $S$, and a linear subspace $W\subset\fu^-$ in the opposite nilradical such that, putting $\fk_*=\Ad_c\fk$,
+\begin{equation}\label{eq:slice}
+ \fp\cap\fk_* = \fm, \qquad [\fl,\fl]\subseteq\fm\subseteq\fl, \qquad
+ [\fm,W]=0, \qquad W\xrightarrow{\ \sim\ } \fs/(\fp+\fk_*).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $K=S$ take $P=S$ and $W=0$. In general, embed $1$ and generators of the defining ideal of $K$ in $\C[S]$ inside a finite-dimensional right-translation-stable subspace, intersect with the ideal of $K$, and pass to the top exterior power to realize $S/K$ via an $S$-equivariant injective immersion into $\mathbb{P}(V)$ whose orbit differential at $1$ has kernel $\fk$.
+
+We iterate a reduction on pairs $(M,X)$ where $M$ is a connected Levi subgroup (starting with $M=S$, $X=S/K$) and $X$ is a connected smooth complex manifold equivariantly immersed in $\mathbb{P}(V)$ with the lines of $X$ spanning $V$. Fix a maximal torus and positive roots in $S$, inherited by each Levi. If the derived group $[M,M]$ acts nontrivially on $X$, then it acts nontrivially on $V$ (since the immersion has discrete fibers and a semisimple group has no nontrivial characters), so $V^*$ contains an irreducible summand with nontrivial $[M,M]$-action. Let $f\in V^*$ be a highest-weight vector of weight $\lambda\ne 0$. Because the lines of $X$ span $V$, the complement $X_f=\{[v]\in X : f(v)\ne 0\}$ is a nonempty Zariski-open, hence connected, subset of $X$.
+
+The stabilizer of the line $\C f$ in $M$ is a proper parabolic $P'=N\rtimes M'$ whose Levi $M'$ corresponds to the simple roots orthogonal to $\lambda$. Using the nondegenerate restriction of the Killing form of $\fs$ to $\Lie M$, let $H_f$ in the Cartan subalgebra be dual to $-\lambda$, and define $\mu:X_f\to H_f+\Lie N$ by
+\[
+ \langle \mu([v]), A\rangle = \frac{f(Av)}{f(v)} \qquad (A\in\Lie M).
+\]
+On $\Lie P'$ the right-hand side equals $\langle H_f,A\rangle$, so $\mu$ lands in $H_f+(\Lie P')^\perp = H_f+\Lie N$ and is $P'$-equivariant because the character on $f$ cancels in the quotient. Writing $n=\exp T\in N$, the root component of $\Ad_n H_f$ at any root $\gamma$ of $N$ is $-\gamma(H_f)T_\gamma$ plus lower-height terms with $\gamma(H_f)\ne 0$, so $n\mapsto\Ad_n H_f$ is a polynomial isomorphism $N\xrightarrow{\sim} H_f+\Lie N$. Extracting $n$ from $\mu(x)$ yields a product isomorphism $X_f\cong N\times Z$ where $Z=\mu^{-1}(H_f)$ is smooth and $M'$-invariant. Passing to a connected component of $Z$ and replacing $(M,X)$ by $(M',Z)$ strictly decreases the semisimple rank.
+
+When the iteration terminates at a Levi $L$ whose derived group acts trivially on $Z$, the ordered product of the successive unipotent radicals forms the unipotent radical $U$ of a parabolic $P=U\rtimes L$, giving an open product chart $U\times Z\hookrightarrow S/K$ via $(u,z)\mapsto uz$ with $L$ acting by conjugation on $U$ and via its given action on $Z$. Choose a point $x=cK\in Z$ where every torus weight component not identically zero on $Z$ is nonzero. Then the torus stabilizer of $x$ fixes every point of $Z$, so $\fm:=\fp\cap\fk_*$ satisfies $[\fl,\fl]\subseteq\fm\subseteq\fl$ and acts trivially on $T_x Z$, hence trivially on the quotient $T_x(S/K)/T_x(Px)\cong\fs/(\fp+\fk_*)$. Because $\fm\subset\fp\cap\fk_*$, the surjection $\fu^-\to\fs/(\fp+\fk_*)$ is $\fm$-equivariant. Since $\fm$ is reductive (the sum of semisimple $[\fl,\fl]$ and a central torus acting diagonally on $\fu^-$), complete reducibility splits this projection onto an $\fm$-invariant complement $W\subset\fu^-$ on which $\fm$ acts trivially.
+\end{proof}
+
+\section{Polynomial base velocities and controlled denominators}\label{sec:poly}
+
+\begin{proposition}\label{prop:polybase}
+For any connected simply connected complex semisimple group $S$ and closed algebraic subgroup $K$, there exist a local section $s_0$ for $(\fs,\fk)$ and a polynomial $p_0$ nonzero at the center such that:
+\begin{enumerate}
+\item for every $X\in\fs$, both the velocity $\delta_0(X)$ and the stabilizer remainder $B(X)\in\fk$ in \eqref{eq:vel} are polynomial in the chart coordinates;
+\item the logarithmic derivative $\delta_0(X)(p_0)/p_0$ is polynomial for every $X\in\fs$; and
+\item on every rational representation of $S$, the matrix entries of $s_0$ and $s_0^{-1}$ lie in the coordinate polynomial ring localized at $p_0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For $S=\{1\}$ take $s_0=1,p_0=1$. Otherwise apply Proposition~\ref{prop:slice} and let $r=\dim(\fl/\fm)$. When $r>0$, the real cocharacter space of $Z(L)^\circ$ contains a nonempty open cone where every root $\rho$ of $\fu$ is strictly positive (assign zero on simple roots of $L$ and positive values on omitted simple roots). Because rational points are dense in this open cone, clearing denominators yields $r$ cocharacters $\gamma_j:\C^*\to Z(L)^\circ$ whose derivatives $T_j$ project to a basis of $\fl/\fm$ and satisfy $d_{\rho j}=\rho(T_j)\in\Z_{\ge 1}$ for every root $\rho$ of $\fu$. Set $\fa=\langle T_1,\ldots,T_r\rangle$, so $\fl=\fa\oplus\fm$. If $r=0$, then $\fm=\fl$ and $W=0$ (no nonzero root of $\fu^-$ can have zero weight under $Z(L)^\circ$).
+
+Using coordinates $A\in\fu$, $Z\in W$, and $t_j$ near $1$, set $u=\exp A$, $v=\exp Z$, $t=\prod_{j=1}^r \gamma_j(t_j)$, and
+\[
+ s_0 = c^{-1} u t v c.
+\]
+Choose a vector complement $\fk_1$ to $\fm$ in $\fk_*$, and let $\pi_-:\fs\to\fu^-$ be projection along $\fp$. Define the square linear map
+\[
+ T(Z): W\oplus\fk_1 \longrightarrow \fu^-, \qquad (V,B_1) \longmapsto \pi_-\big(\Phi(-\ad Z)V + \Ad_v B_1\big),
+\]
+which is polynomial in $Z$ and invertible at $Z=0$ by \eqref{eq:slice}. Put $D(Z)=\det T(Z)/\det T(0)$ ($D=1$ if $r=0$). Given $X\in\fs$, set $Y=\Ad_{u^{-1}c}X$ (polynomial in $A$) and decompose $\Ad_c B=B_m+B_1\in\fm\oplus\fk_1$. Using $[\fm,Z]=0$ and centrality of $t$ in $L$, equation \eqref{eq:vel} becomes
+\[
+ Y = \Phi(\ad A)\dot{A} + \sum_{j=1}^r \frac{\dot{t}_j}{t_j}T_j + B_m + \Ad_t J, \qquad
+ J = \Phi(-\ad Z)\dot{Z} + \Ad_v B_1.
+\]
+Projecting onto the negative root space $-\rho$ gives $[T(Z)(\dot{Z},B_1)]_{-\rho}=\big(\prod_{j=1}^r t_j^{d_{\rho j}}\big)Y_{-\rho}$.
+
+For $r>0$, introduce the birational reparametrization invertible at $A=Z=0, x_j=1$:
+\[
+ t_1 = x_1 D(Z)^2, \qquad t_j = x_j \ (2\le j\le r), \qquad p_0 = D(Z)\prod_{j=1}^r x_j.
+\]
+Because $d_{\rho 1}\ge 1$ for every root $\rho$ of $\fu$, every right-hand side carries a factor $D(Z)^2$. Multiplying by the adjugate of $T(Z)$ yields polynomial $\dot{Z}$ and $B_1$, both divisible by $D(Z)$. Hence $J$ and $\dot{D}/D$ are polynomial. Because $t$ acts on $\fu$ with positive powers of $t_j$ and fixes $\fl$, the $\fp$-part of $\Ad_t J$ is polynomial; subtracting it from the $\fp$-part of $Y$ and splitting along $\fu\oplus\fa\oplus\fm$ yields polynomial $\dot{A}$ (via the finite inverse $\Phi(\ad A)^{-1}$), polynomial $\dot{t}_j/t_j$, and polynomial $B_m$. Consequently
+\[
+ \frac{\dot{x}_j}{x_j} = \frac{\dot{t}_j}{t_j} - 2\delta_{j1}\frac{\dot{D}}{D}
+\]
+is polynomial, so $\dot{x}_j$, $\dot{p}_0/p_0$, and $B=\Ad_{c^{-1}}(B_m+B_1)$ are all polynomial. For $r=0$, $W=0$ and $D=p_0=1$ give the same conclusions directly. Finally, on any rational $S$-module, $u^{\pm 1}$ and $v^{\pm 1}$ are polynomial while $t^{\pm 1}$ has integral Laurent powers of $t_j$, all lying in the polynomial ring localized at $p_0$.
+\end{proof}
+
+\section{Arbitrary pairs, Zariski closure, and the reductive case}\label{sec:arbitrary}
+
+Let $(\fg,\fh)$ be any finite-dimensional complex Lie pair. By Levi decomposition, $\fg=\fs\ltimes\fr$ where $\fs$ is semisimple and $\fr$ is the solvable radical. Set $\fn=[\fg,\fr]\subseteq\fr$. By Lie's theorem, $\ad\fr$ can be triangularized on $\fg$; the multiset of its diagonal characters is invariant under $\exp(t\ad X)|_\fr$ for all $X\in\fg$, hence fixed by continuity, so each character vanishes on $\fn=[\fg,\fr]$. By Engel's theorem, $\fn$ is a nilpotent ideal of $\fg$, and $\fr/\fn$ is central in $\fg/\fn$.
+
+Let $\fd\subseteq\fs$ be the projection of $\fh$ to $\fs$. In the simply connected group $S$ integrating $\fs$, let $K$ be the Zariski closure of the connected analytic subgroup with Lie algebra $\fd$, and let $\fk=\Lie K$.
+
+\begin{lemma}\label{lem:closure}
+We have $[\fk,\fk]=[\fd,\fd]$, and setting $\fb=\fk\ltimes\fr$,
+\begin{equation}\label{eq:abelianquot}
+ [\fb,\fb] \subseteq \fh + \fn \subseteq \fb.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Preserving $\fd$, preserving $[\fd,\fd]$, and acting trivially on $\fd/[\fd,\fd]$ are Zariski-closed conditions on $S$ in the adjoint representation, hence inherited by $K$. Differentiating gives $[\fk,\fd]\subseteq[\fd,\fd]$. Consequently the analytic subgroup for $\fd$ acts trivially on $\fk/[\fd,\fd]$, another Zariski-closed condition inherited by $K$, giving $[\fk,\fk]\subseteq[\fd,\fd]$; the reverse inclusion is immediate. For \eqref{eq:abelianquot}, any bracket involving $\fr$ lies in $\fn$, while the bracket of two elements of $\fd$ agrees modulo $\fn$ with the bracket of their lifts in $\fh$.
+\end{proof}
+
+By Lemma~\ref{lem:closure}, $\fh+\fn$ is an ideal of $\fb$ with abelian quotient; let $\pi:\fb\to\fb/(\fh+\fn)$ denote the quotient map. Apply Proposition~\ref{prop:polybase} to $(S,K)$ to obtain $s_0$ and $p_0$, viewed locally in $G$. For $X=X_s+X_r\in\fs\oplus\fr$, taking the base velocity $\delta_0$ for $X_s$ leaves remainder
+\[
+ C_0 = \Ad_{s_0^{-1}}X - s_0^{-1}ds_0(\delta_0) = B(X_s) + \Ad_{s_0^{-1}}X_r \in \fb.
+\]
+Since $S$ acts rationally on $\fr$ and trivially on $\fr/\fn$, there is a fixed integer $N_0\ge 0$ (independent of $X$) such that, with $Q=p_0^{N_0}$,
+\begin{equation}\label{eq:C0}
+ C_0 = B(X_s) + X_r + Q^{-1} N_X^{(0)},
+\end{equation}
+where $N_X^{(0)}$ is polynomial and $\fn$-valued.
+
+Choose $T_1',\ldots,T_k'\in\fb$ projecting to a basis of $\fb/(\fh+\fn)$, set $a(w)=\exp(w_1 T_1')\cdots\exp(w_k T_k')$, and define polynomial velocities $\dot{w}_i$ by
+\[
+ \sum_{i=1}^k \dot{w}_i \pi(T_i') = \pi\big(B(X_s) + X_r\big).
+\]
+Putting $a_{>i}=\prod_{j>i}\exp(w_j T_j')$, the left logarithmic derivative of $a(w)$ is $\sum_i \dot{w}_i\Ad_{a_{>i}^{-1}}T_i'$. Since $\fb/(\fh+\fn)$ is abelian, $\Ad_{a_{>i}^{-1}}$ acts trivially modulo $\fh+\fn$, so the total section $b=s_0 a(w)$ with velocity $\delta=(\delta_0,\dot{w})$ has remainder
+\begin{equation}\label{eq:C1}
+ C = \Ad_{a^{-1}}C_0 - a^{-1}da(\dot{w}) = A_X + Q^{-1} N_X, \qquad A_X\in\fh,\ N_X\in\fn.
+\end{equation}
+By Jordan form, each matrix $\exp(-w_i\ad T_i')$ has entries polynomial in $w_i$ and finitely many exponentials $e^{\lambda w_i}$; thus the coefficients of $A_X$ and $N_X$ lie in a single ring $\mathcal{R}$ generated by polynomials in the base coordinates and $w$ together with finitely many single-variable exponentials $e^{\lambda w_i}$ (splitting the regular part in $\ker\pi=\fh+\fn$ linearly and absorbing its $\fn$-part into $Q^{-1}N_X$). Moreover $\delta(Q)/Q = N_0\delta_0(p_0)/p_0$ is polynomial.
+
+At $w=0$ over the base center, $b$ is transverse to $\fh+\fn$ in $\fg$. If $\fg$ is reductive, then $\fr$ is central and $\fn=[\fg,\fr]=0$, so $b$ is already a full section for $(\fg,\fh)$ whose velocities $(\delta_0,\dot{w})$ are purely polynomial (even when $\fh$ is non-algebraic or non-spherical). This proves Theorem~\ref{thm:main}(2).
+
+\section{Absorbing poles in the nilpotent ideal and primitivity}\label{sec:poles}
+
+To complete Theorem~\ref{thm:main}(1), let $\fn^1=\fn$, $\fn^{j+1}=[\fn,\fn^j]$, with $\fn^{d+1}=0$. Each $\fn^j$ is an ideal in $\fg$ satisfying $[\fn^i,\fn^j]\subseteq\fn^{i+j}$. Choose a basis $\{v_i\}$ of $\fn$ of depths $e_i$ adapted simultaneously to the descending filtration $\{\fn^j\}$ and to $\fh\cap\fn$ (at each layer $\fn^j/\fn^{j+1}$, lift a basis of the image of $\fh\cap\fn^j$ from $\fh\cap\fn^j$ and extend to a basis of the layer). Let $I$ index the basis vectors complementary to $\fh\cap\fn$.
+
+Over $\mathcal{R}[1/Q]$, define the scaled basis $D_i = Q^{-e_i} v_i$ and the free $\mathcal{R}$-module $\Lambda = \sum_i \mathcal{R} D_i$. Three properties hold immediately:
+\begin{enumerate}
+\item $Q^{-1}\fn\subseteq\Lambda$, since $Q^{-1}v_i = Q^{e_i-1}D_i$ and $e_i\ge 1$.
+\item If $[v_i,v_j]=\sum_k c_{ij}^k v_k$, then $[D_i,D_j]=\sum_{e_k\ge e_i+e_j} c_{ij}^k Q^{e_k-e_i-e_j} D_k$, so bracketing in $\Lambda$ strictly raises depth while keeping coefficients in $\mathcal{R}$; likewise $[A,D_i]\in\Lambda$ for any $A\in\fg$ with coefficients in $\mathcal{R}$ because each $\fn^{e_i}$ is an ideal of $\fg$.
+\item Linear projection $P_I$ onto $\bigoplus_{i\in I}\mathcal{R} D_i$ along the remaining $D_i$ (which span $\fh\cap\fn$ over $\mathcal{R}[1/Q]$) preserves depth and maps $\Lambda$ into itself.
+\end{enumerate}
+
+Extend $b$ to the full section
+\begin{equation}\label{eq:fullsec}
+ s = b \exp V, \qquad V = \sum_{i\in I} y_i D_i.
+\end{equation}
+At $y=0$ over the center of $b$, $Q\ne 0$, so $s$ is transverse to $\fh$ in $\fg$ with coordinate count $\dim(\fg/\fb)+\dim(\fb/(\fh+\fn))+\dim(\fn/(\fn\cap\fh))=\dim(\fg/\fh)$. The total derivative of $V$ along $\delta$ and $\dot{y}$ is
+\[
+ dV = \sum_{i\in I} \big(\dot{y}_i - e_i(\delta Q/Q) y_i\big) D_i.
+\]
+The new remainder is $e^{-\ad V}C - \Phi(\ad V)dV = A_X + R_X - \Phi(\ad V)dV$, where
+\[
+ R_X = e^{-\ad V}(A_X + Q^{-1}N_X) - A_X \in \Lambda[y]
+\]
+terminates because $\ad V$ strictly raises depth on $\Lambda[y]$ and $[V,A_X]\in\Lambda[y]$. Because $A_X\in\fh$ and $\ker P_I\subseteq\fh$, the remainder lies in $\fh$ if and only if
+\[
+ P_I \Phi(\ad V) dV = P_I R_X.
+\]
+On $\bigoplus_{i\in I}\mathcal{R}[y]D_i$, the operator $P_I\Phi(\ad V)$ equals the identity plus a strictly depth-raising operator with entries in $\mathcal{R}[y]$, hence has a finite geometric-series inverse over $\mathcal{R}[y]$. Solving yields coordinates of $dV$ in $\mathcal{R}[y]$, and since $\delta Q/Q$ is polynomial, every velocity $\dot{y}_i$ lies in $\mathcal{R}[y]$. All exponentials appear solely in the variables $w_i$ with linear exponents, proving Theorem~\ref{thm:main}(1).
+
+\subsection*{Proof of Theorem~\ref{thm:main}(3) (primitive germs)}
+For a primitive germ in dimension $n\ge 1$, Section~\ref{sec:local} shows that $(\fg,\fh)$ is effective and $\fh$ is maximal proper. If $\fg$ is semisimple (hence reductive), Theorem~\ref{thm:main}(2) directly gives a polynomial chart. Otherwise the radical $\fr$ is nonzero; let $\fa\ne 0$ be the last nonzero derived ideal of $\fr$, which is a nonzero abelian ideal of $\fg$. Effectiveness forces $\fa\not\subseteq\fh$, so maximality gives $\fg=\fh+\fa$. Since $\fa\cap\fh$ is centralized by $\fa$ and stabilized by $\fh$, it is an ideal of $\fg$ inside $\fh$, hence zero. Thus $\fg=\fh\ltimes\fa$. Using the section $s=\exp v$ ($v\in\fa$), equation \eqref{eq:vel} for $X=H+A\in\fh\oplus\fa$ yields the affine velocity $\dot{v}=A+[H,v]$, proving Theorem~\ref{thm:main}(3) (including $n=1$).
+
+\section*{Verification scope}
+All results in Sections~\ref{sec:intro}--\ref{sec:poles} are proved analytically in full in the text. In addition, the explicit 11-variable polynomial vector fields for $(\fg_2,\text{principal }\mathfrak{sl}_2)$ in Section~\ref{sec:g2} were independently constructed and verified symbolically across all Lie bracket relations and transversality checks in Python.
+
+\section*{Acknowledgements and Use of Automated Tools}
+The author directed the investigation and verification and takes full responsibility for the mathematical content. Large language models and symbolic computation tools were used to assist with proof search, literature checks, drafting, and algebraic verification of the explicit $\fg_2$ chart.
+
+\begin{thebibliography}{9}
+\bibitem{CLPT}
+G.~Casale, F.~Loray, J.~V. Pereira, and F.~Touzet,
+\emph{Minimal invariant sets for foliations on $\mathbb{P}^n$},
+\href{https://arxiv.org/abs/2007.12376}{arXiv:2007.12376} (2022).
+
+\bibitem{Draisma02}
+J.~Draisma,
+\emph{On a conjecture of Sophus Lie},
+in \emph{Differential Equations and the Stokes Phenomenon}, World Scientific, 2002, pp.~65--87,
+\href{https://doi.org/10.1142/9789812776549_0005}{doi:10.1142/9789812776549\_0005}.
+
+\bibitem{Draisma11}
+J.~Draisma,
+\emph{Transitive Lie algebras of vector fields: an overview},
+Qual.\ Theory Dyn.\ Syst.\ \textbf{11} (2012), 39--60,
+\href{https://arxiv.org/abs/1107.2836}{arXiv:1107.2836}.
+
+\bibitem{Dynkin}
+E.~B. Dynkin,
+\emph{Maximal subgroups of the classical groups},
+Trudy Moskov.\ Mat.\ Ob\v{s}\v{c}.\ \textbf{1} (1952), 39--166.
+
+\bibitem{FOQ1}
+F.~Alderliefste (coord.),
+\href{https://hexagonmath.org/pdf/2612.07480}{\emph{Forgotten open questions}},
+Hexagon 2612.07480v2 (2026), Question~12, pp.~25--26.
+
+\bibitem{Gorb}
+V.~V. Gorbatsevich,
+\emph{On polynomial realizations of finite-dimensional Lie algebras},
+Funct.\ Anal.\ Appl.\ \textbf{54} (2020), 91--102,
+\href{https://doi.org/10.1134/S0016266320020021}{doi:10.1134/S0016266320020021}.
+
+\bibitem{GG}
+K.~Grabowska and J.~Grabowski,
+\emph{Solvable Lie algebras of vector fields and a Lie's conjecture},
+SIGMA \textbf{16} (2020), 065,
+\href{https://arxiv.org/abs/1907.02925}{arXiv:1907.02925}.
+
+\bibitem{GS}
+V.~W. Guillemin and S.~Sternberg,
+\emph{An algebraic model of transitive differential geometry},
+Bull.\ Amer.\ Math.\ Soc.\ \textbf{70} (1964), 16--47.
+
+\bibitem{Karpelevich}
+F.~I. Karpelevi\v{c},
+\emph{On non-semisimple maximal subalgebras of semisimple Lie algebras},
+Dokl.\ Akad.\ Nauk SSSR \textbf{76} (1951), 775--778.
+
+\bibitem{LE}
+S.~Lie and F.~Engel,
+\emph{Theorie der Transformationsgruppen}, vol.~III,
+B.~G. Teubner, Leipzig, 1893, pp.~177 and~313.
+
+\bibitem{Morozov}
+V.~V. Morozov,
+\emph{On primitive groups},
+Mat.\ Sb.\ \textbf{5}(47) (1939), 355--390.
+\end{thebibliography}
+\end{document}
